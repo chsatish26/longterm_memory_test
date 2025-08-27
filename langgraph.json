@@ -1,0 +1,48 @@
+{
+    "dependencies": [
+        "langgraph>=0.0.50",
+        "langchain-core>=0.1.0", 
+        "langchain-openai>=0.1.0",
+        "httpx>=0.25.0",
+        "sqlite3"
+    ],
+    "graphs": {
+        "memory_agent": {
+            "path": "./memory_agent.py:create_memory_agent_graph",
+            "description": "Memory-enabled agent with SQLite persistence and remote communication capabilities",
+            "config_schema": {
+                "type": "object",
+                "properties": {
+                    "agent_id": {
+                        "type": "string",
+                        "description": "Unique identifier for this agent instance"
+                    },
+                    "db_path": {
+                        "type": "string", 
+                        "description": "Path to SQLite database file",
+                        "default": "./agent_memory.db"
+                    },
+                    "remote_agents": {
+                        "type": "object",
+                        "description": "Map of agent IDs to their endpoints",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    },
+                    "llm_model": {
+                        "type": "string",
+                        "description": "OpenAI model to use",
+                        "default": "gpt-4o-mini"
+                    }
+                },
+                "required": ["agent_id"]
+            }
+        }
+    },
+    "environment_variables": [
+        "OPENAI_API_KEY",
+        "LANGCHAIN_API_KEY", 
+        "LANGCHAIN_TRACING_V2",
+        "LANGCHAIN_PROJECT"
+    ]
+}
